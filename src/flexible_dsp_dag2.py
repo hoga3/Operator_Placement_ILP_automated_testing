@@ -178,15 +178,10 @@ def generate_flexible_dsp_dag(
     return G, sources, sinks
 
 
-
+#debug tool for just getting some DAG graphs 
 if __name__ == "__main__":
     G, source, sink = generate_flexible_dsp_dag(2,2,8,'deep',)
-    print(G.nodes())
-    for u, v in G.edges():
-        print(f"{u},{v}")
     #pos = nx.spring_layout(G)
     pos = nx.planar_layout(G)
-    print(G.nodes(data=("RC")))
-    print(G.edges(data=("bandwidth")))
     nx.draw(G, pos=pos, with_labels=True, node_size=500)
     plt.show()
